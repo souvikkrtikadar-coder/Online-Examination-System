@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center mt-5">
+  <h2 class="text-success">🎉 Exam Completed!</h2>
+  <p class="fs-4 mt-3">Your Score: <strong>{{ score }}/{{ total }}</strong></p>
+
+  {% if score == total %}
+    <p class="text-primary fs-5">Excellent! 🌟</p>
+  {% elif score >= total/2 %}
+    <p class="text-warning fs-5">Good Job! 👍</p>
+  {% else %}
+    <p class="text-danger fs-5">Keep Practicing! 💪</p>
+  {% endif %}
+
+  <a href="{{ url_for('student_dashboard') }}" class="btn btn-primary mt-3">Back to Dashboard</a>
+</div>
+{% endblock %}
+result

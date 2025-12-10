@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>📝 Online Exam</h3>
+
+<form method="POST" action="#">
+  {% for q in questions %}
+  <div class="card my-3">
+    <div class="card-body">
+      <h5>Q{{ loop.index }}. {{ q.question }}</h5>
+      {% for opt in q.options %}
+      <div class="form-check">
+        <input type="radio" name="q{{ q.id }}" value="{{ opt }}" class="form-check-input" id="{{ q.id }}_{{ loop.index }}">
+        <label class="form-check-label" for="{{ q.id }}_{{ loop.index }}">{{ opt }}</label>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+{% endblock %}

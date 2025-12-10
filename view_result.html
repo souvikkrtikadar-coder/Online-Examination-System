@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Results</title>
+    <style>
+        body { font-family: Arial; margin: 40px; background-color: #f8f9fa; }
+        table { border-collapse: collapse; width: 100%; background-color: white; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+        th { background-color: #007bff; color: white; }
+        h2 { color: #007bff; }
+    </style>
+</head>
+<body>
+    <h2>Your Exam Results</h2>
+    {% if results %}
+        <table>
+            <tr>
+                <th>Exam Name</th>
+                <th>Score</th>
+                <th>Total Marks</th>
+                <th>Date Taken</th>
+            </tr>
+            {% for r in results %}
+            <tr>
+                <td>{{ r.exam_name }}</td>
+                <td>{{ r.score }}</td>
+                <td>{{ r.total_marks }}</td>
+                <td>{{ r.taken_at }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No results found yet.</p>
+    {% endif %}
+</body>
+</html>
+

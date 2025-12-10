@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center mt-4">
+  <h2>👩‍🏫 Teacher Dashboard</h2>
+  <p class="lead">Manage questions for the online exam</p>
+  <a href="{{ url_for('add_question') }}" class="btn btn-success mb-4">➕ Add New Question</a>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <h5>📝 List of Questions</h5>
+    <table class="table table-striped mt-3">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Question</th>
+          <th>Options</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for q in questions %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ q[1] }}</td>
+          <td>
+            {{ q[2] }}, {{ q[3] }}, {{ q[4] }}, {{ q[5] }}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3" class="text-center">No questions added yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

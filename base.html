@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online Examination System</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bg-light">
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="{{ url_for('home') }}">Online Exam</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('about') }}">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('contact') }}">Contact</a></li>
+        </ul>
+
+        <ul class="navbar-nav">
+          {% if 'username' in session %}
+            <li class="nav-item">
+              <span class="navbar-text text-white me-3">
+                👋 {{ session['username'] | capitalize }}
+              </span>
+            </li>
+            {% if session['role'] == 'teacher' %}
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('teacher_dashboard') }}">Dashboard</a></li>
+            {% else %}
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('student_dashboard') }}">Dashboard</a></li>
+            {% endif %}
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('logout') }}">Logout</a></li>
+          {% else %}
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('login') }}">Login</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('register') }}">Register</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+  <!-- Flash Messages -->
+  <div class="container mt-3">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  <!-- Page Content -->
+  {% block content %}{% endblock %}
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white pt-5 pb-4 mt-5">
+    <div class="container text-center text-md-start">
+      <div class="row text-center text-md-start">
+        <!-- About -->
+        <div class="col-md-4 col-lg-4 col-xl-3 mx-auto mt-3">
+          <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Online Examination System</h5>
+          <p>Empowering education through technology — conduct, manage, and take exams online with ease and security.</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+          <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Quick Links</h5>
+          <p><a href="{{ url_for('home') }}" class="text-white text-decoration-none">Home</a></p>
+          <p><a href="{{ url_for('about') }}" class="text-white text-decoration-none">About</a></p>
+          <p><a href="{{ url_for('contact') }}" class="text-white text-decoration-none">Contact</a></p>
+          <p><a href="{{ url_for('register') }}" class="text-white text-decoration-none">Register</a></p>
+        </div>
+
+        <!-- Contact -->
+        <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
+          <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Contact</h5>
+          <p><i class="bi bi-house-door me-2"></i> Kolkata, India</p>
+          <p><i class="bi bi-envelope me-2"></i> support@onlineexam.com</p>
+          <p><i class="bi bi-telephone me-2"></i> +91 98765 43210</p>
+        </div>
+
+        <!-- Social Media -->
+        <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+          <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Follow Us</h5>
+          <a href="https://www.linkedin.com" class="text-white me-4 fs-5"><i class="bi bi-linkedin"></i></a>
+          <a href="https://github.com" class="text-white me-4 fs-5"><i class="bi bi-github"></i></a>
+          <a href="https://twitter.com" class="text-white me-4 fs-5"><i class="bi bi-twitter"></i></a>
+          <a href="https://facebook.com" class="text-white me-4 fs-5"><i class="bi bi-facebook"></i></a>
+          <a href="https://instagram.com" class="text-white fs-5"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+
+      <hr class="mb-4 mt-4 text-white">
+
+      <div class="row align-items-center text-center">
+        <div class="col-md-12">
+          <p class="mb-0">© {{ current_year or 2025 }} Online Examination System | All Rights Reserved</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

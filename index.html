@@ -1,0 +1,200 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- 🌈 Page Background -->
+<style>
+  body {
+    background: linear-gradient(to bottom right, #f0f7ff, #ffffff);
+    font-family: "Poppins", sans-serif;
+  }
+
+  .section {
+    background-color: rgb(165, 194, 122);
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    margin: 50px auto;
+    padding: 50px 30px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  h2.section-title {
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  p.lead {
+    color: #eaecee;
+  }
+
+  .btn {
+    border-radius: 30px;
+    transition: all 0.3s ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-3px);
+  }
+
+  img {
+    border-radius: 15px;
+  }
+
+  /* Hero Section */
+  .hero-section {
+    background: url('https://i.pinimg.com/736x/e1/96/13/e1961379a16b5d37123afc8cdf631b6b.jpg') no-repeat center center/cover;
+    border-radius: 20px;
+    color: white;
+    padding: 100px 20px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+  }
+
+  .hero-section h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+  }
+
+  .hero-section p {
+    font-size: 1.2rem;
+  }
+
+  /* Responsive Tweaks */
+  @media (max-width: 768px) {
+    .section {
+      padding: 30px 20px;
+    }
+
+    .hero-section {
+      padding: 70px 20px;
+    }
+
+    .hero-section h1 {
+      font-size: 2rem;
+    }
+  }
+</style>
+
+<!-- 🎓 Hero Section -->
+<div class="container hero-section text-center mt-5">
+  <h1>Welcome to the Online Examination System</h1>
+  <p class="lead mt-3">Take your exams online easily and securely — anytime, anywhere.</p>
+
+  {% if 'username' in session %}
+    {% if session['role'] == 'teacher' %}
+      <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-primary mt-3 px-4">Go to Teacher Dashboard</a>
+    {% else %}
+      <a href="{{ url_for('student_dashboard') }}" class="btn btn-success mt-3 px-4">Go to Student Dashboard</a>
+    {% endif %}
+  {% else %}
+    <a href="{{ url_for('login') }}" class="btn btn-success mt-3 px-4 me-2">Login</a>
+    <a href="{{ url_for('register') }}" class="btn btn-outline-light mt-3 px-4">Register</a>
+  {% endif %}
+</div>
+
+<!-- 🧑‍🏫 Teacher Section -->
+<div class="container section">
+  <div class="row align-items-center">
+    <div class="col-md-6 text-center mb-4 mb-md-0">
+      <img src="https://i.pinimg.com/1200x/51/aa/f4/51aaf43900e13582848d4da15c639c6d.jpg"
+           alt="Teacher" class="img-fluid shadow-sm">
+    </div>
+    <div class="col-md-6 text-start">
+      <h2 class="text-primary section-title">For Teachers 🧑‍🏫</h2>
+      <p class="lead">Easily create, manage, and evaluate exams with our intuitive dashboard.</p>
+      <ul class="list-unstyled">
+        <li><i class="bi bi-check-circle-fill text-success"></i> Create online exams quickly</li>
+        <li><i class="bi bi-check-circle-fill text-success"></i> Auto-grade objective questions</li>
+        <li><i class="bi bi-check-circle-fill text-success"></i> Analyze student performance with reports</li>
+        <li><i class="bi bi-check-circle-fill text-success"></i> Manage classes and schedules easily</li>
+      </ul>
+      <a href="{{ url_for('register') }}" class="btn btn-primary mt-3 px-4">Join as Teacher</a>
+    </div>
+  </div>
+</div>
+
+<!-- 👩‍🎓 Student Section -->
+<div class="container section">
+  <div class="row align-items-center flex-md-row-reverse">
+    <div class="col-md-6 text-center mb-4 mb-md-0">
+      <img src="https://i.pinimg.com/1200x/aa/74/61/aa74618156365cc238f78324600b86e5.jpg"
+           alt="Student" class="img-fluid shadow-sm">
+    </div>
+    <div class="col-md-6 text-start">
+      <h2 class="text-success section-title">For Students 👩‍🎓</h2>
+      <p class="lead">Take your exams online anytime, anywhere, and view instant results.</p>
+      <ul class="list-unstyled">
+        <li><i class="bi bi-check-circle-fill text-success"></i> Access exams from any device</li>
+        <li><i class="bi bi-check-circle-fill text-success"></i> Get instant feedback and scores</li>
+        <li><i class="bi bi-check-circle-fill text-success"></i> Review your performance analytics</li>
+        <li><i class="bi bi-check-circle-fill text-success"></i> Participate in secure and fair exams</li>
+      </ul>
+      <a href="{{ url_for('register') }}" class="btn btn-success mt-3 px-4">Join as Student</a>
+    </div>
+  </div>
+</div>
+
+<!-- 🧑‍💼 Admin Section -->
+<div class="container section">
+  <div class="row align-items-center">
+    <div class="col-md-6 text-center mb-4 mb-md-0">
+      <img src="https://i.pinimg.com/736x/25/4e/4b/254e4b9095072fb4c2c5a505803bd3e7.jpg"
+           alt="Admin" class="img-fluid shadow-sm">
+    </div>
+    <div class="col-md-6 text-start">
+      <h2 class="text-warning section-title">For Admins 🧑‍💼</h2>
+      <p class="lead">Control the entire platform with powerful admin tools.</p>
+      <ul class="list-unstyled">
+        <li><i class="bi bi-check-circle-fill text-success"></i> Manage users and permissions</li>
+        <li><i class="bi bi-check-circle-fill text-success"></i> Oversee exam activities and logs</li>
+        <li><i class="bi bi-check-circle-fill text-success"></i> Generate insights and analytics</li>
+        <li><i class="bi bi-check-circle-fill text-success"></i> Ensure system security and integrity</li>
+      </ul>
+      <a href="{{ url_for('register') }}" class="btn btn-warning mt-3 px-4 text-white">Admin Panel</a>
+    </div>
+  </div>
+</div>
+
+<!-- 🚀 Features Section -->
+<div class="container section text-center">
+  <h2 class="fw-bold mb-4 text-primary section-title">✨ Key Features</h2>
+  <div class="row justify-content-center g-4">
+    <div class="col-md-3">
+      <div class="card shadow-sm border-0 p-4 h-100">
+        <img src="https://i.pinimg.com/736x/f7/b7/3e/f7b73e20bf62956c19f86dcbd69ae0eb.jpg"
+             alt="Cloud Storage" class="img-fluid rounded mb-3">
+        <h5 class="fw-bold">Secure Cloud Storage</h5>
+        <p class="text-muted">All exam data is safely stored and encrypted.</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm border-0 p-4 h-100">
+        <img src="https://i.pinimg.com/originals/9c/f7/31/9cf731acaa5e83195600ddf8965eb864.gif"
+             alt="Reports" class="img-fluid rounded mb-3">
+        <h5 class="fw-bold">Performance Reports</h5>
+        <p class="text-muted">Track and visualize results in real-time dashboards.</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm border-0 p-4 h-100">
+        <img src="https://i.pinimg.com/736x/32/8c/87/328c87a833feea78aadd11e0b9051c43.jpg"
+             alt="Cross-Platform" class="img-fluid rounded mb-3">
+        <h5 class="fw-bold">Cross-Platform Access</h5>
+        <p class="text-muted">Use it seamlessly on desktop, tablet, or mobile.</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm border-0 p-4 h-100">
+        <img src="https://i.pinimg.com/1200x/13/22/5a/13225af1de613980ecfcc617a3fe3b20.jpg"
+             alt="Security" class="img-fluid rounded mb-3">
+        <h5 class="fw-bold">Secure Authentication</h5>
+        <p class="text-muted">Protects user data with multi-layer authentication.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

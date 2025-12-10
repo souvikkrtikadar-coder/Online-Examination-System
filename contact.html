@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+  body {
+    background: linear-gradient(135deg, #e0f7fa, #fff9c4);
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .contact-section {
+    padding: 60px 0;
+  }
+
+  .card {
+    border-radius: 20px;
+    transition: all 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  }
+
+  /* ✉️ Contact Form Card */
+  .contact-card {
+    background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+    color: #333;
+  }
+
+  .contact-card h1 {
+    font-weight: 700;
+    color: #3b2a58;
+  }
+
+  .form-control {
+    border-radius: 10px;
+    border: 1px solid #ced4da;
+  }
+
+  .form-control:focus {
+    border-color: #6a11cb;
+    box-shadow: 0 0 6px rgba(106,17,203,0.4);
+  }
+
+  /* 🗺️ Map Card */
+  .map-card {
+    background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+  }
+
+  /* Button Styling */
+  .btn-primary {
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    border: none;
+    border-radius: 10px;
+  }
+
+  .btn-primary:hover {
+    opacity: 0.9;
+  }
+
+  .btn-outline-secondary {
+    border-radius: 10px;
+  }
+
+  /* Responsive Fixes */
+  @media (max-width: 768px) {
+    .card {
+      margin-bottom: 20px;
+    }
+  }
+</style>
+
+<div class="container contact-section">
+  <div class="row d-flex align-items-stretch justify-content-center g-4">
+
+    <!-- ✉️ Contact Form -->
+    <div class="col-lg-6 col-md-12 d-flex">
+      <div class="card contact-card shadow-lg border-0 w-100">
+        <div class="card-body text-center py-5 px-4 d-flex flex-column justify-content-between">
+          <div>
+            <h1 class="mb-4">
+              <i class="bi bi-telephone-fill text-danger"></i> Contact Us
+            </h1>
+            <p class="lead text-dark mb-4">
+              Have any questions or feedback? We’d love to hear from you! 💬
+            </p>
+
+            <div class="mb-3">
+              <i class="bi bi-envelope-fill text-dark fs-3"></i>
+              <p class="mt-2 fw-semibold">techno@onlineexam.com</p>
+            </div>
+
+            <div class="mb-3">
+              <i class="bi bi-telephone-forward-fill text-dark fs-3"></i>
+              <p class="mt-2 fw-semibold">+91 98765 43210</p>
+            </div>
+
+            <hr class="my-4">
+
+            <p class="text-dark fw-semibold">Or send us a quick message below 👇</p>
+
+            <form method="POST" action="{{ url_for('contact') }}" class="text-start mt-3">
+              <div class="mb-3">
+                <input type="text" name="name" class="form-control" placeholder="Your Name" required>
+              </div>
+              <div class="mb-3">
+                <input type="email" name="email" class="form-control" placeholder="Your Email" required>
+              </div>
+              <div class="mb-3">
+                <textarea name="message" class="form-control" rows="3" placeholder="Your Message..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary w-100">
+                <i class="bi bi-send-fill"></i> Send Message
+              </button>
+            </form>
+          </div>
+
+          <a href="{{ url_for('home') }}" class="btn btn-outline-secondary mt-4 w-100">
+            <i class="bi bi-house-door-fill"></i> Back to Home
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🗺️ Google Map -->
+    <div class="col-lg-6 col-md-12 d-flex">
+      <div class="card map-card shadow-lg border-0 w-100">
+        <div class="card-body p-0 d-flex align-items-stretch">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3683.013156877623!2d88.42429721496002!3d22.600491185166554!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f89f5a00b94b57%3A0x7bfe3c2fdb2a9ef0!2sNew%20Town%2C%20Kolkata%2C%20West%20Bengal!5e0!3m2!1sen!2sin!4v1698754348029!5m2!1sen!2sin"
+            width="100%" height="100%" style="border:0; border-radius: 20px;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

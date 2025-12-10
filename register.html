@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+  /* 🌈 Background Gradient */
+  body {
+    background: linear-gradient(135deg, #89f7fe, #66a6ff);
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* 🧭 Container Card */
+  .register-container {
+    background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    padding: 40px 35px;
+    margin-top: 80px;
+    color: #333;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .register-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  }
+
+  /* 📝 Heading */
+  .register-container h2 {
+    font-weight: 700;
+    color: #4a148c;
+  }
+
+  /* ✨ Form Fields */
+  .form-control {
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 15px;
+    border: 1px solid #ddd;
+    transition: all 0.3s ease;
+  }
+
+  .form-control:focus {
+    border-color: #6a11cb;
+    box-shadow: 0 0 8px rgba(106, 17, 203, 0.3);
+  }
+
+  /* 🎨 Button */
+  .btn-primary {
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    opacity: 0.9;
+    transform: scale(1.02);
+  }
+
+  /* 🔗 Login link */
+  a {
+    color: #4a148c;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  /* 📱 Responsive */
+  @media (max-width: 768px) {
+    .register-container {
+      padding: 30px 25px;
+      margin-top: 50px;
+    }
+  }
+</style>
+
+<!-- 🌟 Register Form -->
+<div class="container col-md-6">
+  <div class="register-container">
+    <h2 class="text-center mb-4">📝 Register</h2>
+    <form method="POST">
+      <input type="text" name="username" placeholder="Enter Username" class="form-control mb-3" required>
+      <input type="email" name="email" placeholder="Enter Email" class="form-control mb-3" required>
+      <input type="password" name="password" placeholder="Enter Password" class="form-control mb-3" required>
+      <input type="password" name="confirm" placeholder="Confirm Password" class="form-control mb-3" required>
+
+      <select name="role" class="form-control mb-3" required>
+        <option value="">-- Select Role --</option>
+        <option value="student">Student</option>
+        <option value="teacher">Teacher</option>
+      </select>
+
+      <button type="submit" class="btn btn-primary w-100">Register</button>
+    </form>
+    <p class="text-center mt-3">
+      Already have an account? <a href="{{ url_for('login') }}">Login here</a>
+    </p>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Create Exam</h3>
+<form method="post">
+  <div class="mb-3"><input class="form-control" name="title" placeholder="Exam title" required></div>
+  <div class="mb-3"><input class="form-control" name="duration" placeholder="Duration (minutes)" type="number" required></div>
+
+  <p>Pick questions by entering comma separated IDs (e.g. 1,2,3)</p>
+  <div class="mb-3"><input class="form-control" name="question_ids" placeholder="Question IDs" required></div>
+
+  <h6>Your questions (id - text)</h6>
+  <ul>
+    {% for q in questions %}
+      <li>{{ q.id }} - {{ q.question_text[:60] }}{% if q.question_text|length > 60 %}...{% endif %}</li>
+    {% endfor %}
+  </ul>
+
+  <button class="btn btn-primary">Create Exam</button>
+</form>
+{% endblock %}
